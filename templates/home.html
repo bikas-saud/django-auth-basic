@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Welcome to Django Auth Project!</h1>
+    <p class="lead">A simple Django project with user authentication using Class-Based Views.</p>
+    <hr class="my-4">
+    {% if user.is_authenticated %}
+        <p>Hello, {{ user.username }}! You are logged in.</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'dashboard' %}" role="button">Go to Dashboard</a>
+    {% else %}
+        <p>Please log in or register to access the dashboard.</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'login' %}" role="button">Login</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{% url 'register' %}" role="button">Register</a>
+    {% endif %}
+</div>
+{% endblock %}

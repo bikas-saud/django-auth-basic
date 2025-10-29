@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Dashboard</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Welcome, {{ user.username }}!</h5>
+                <p class="card-text">You are successfully logged in to your dashboard.</p>
+                <div class="card">
+                    <div class="card-header">
+                        <h6>User Information</h6>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Username: <strong>{{ user.username }}</strong></li>
+                        <li class="list-group-item">Email: <strong>{{ user.email|default:"Not provided" }}</strong></li>
+                        <li class="list-group-item">Last Login: <strong>{{ user.last_login }}</strong></li>
+                        <li class="list-group-item">Date Joined: <strong>{{ user.date_joined }}</strong></li>
+                        <li class="list-group-item">Superuser: <strong>{{ user.is_superuser|yesno:"Yes,No" }}</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6>Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'logout' %}" class="btn btn-warning btn-sm mb-2">Logout</a>
+                <br>
+                <a href="/admin/" class="btn btn-info btn-sm">Admin Panel</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
